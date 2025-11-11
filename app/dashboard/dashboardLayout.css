@@ -1,0 +1,206 @@
+.dashboardLayout {
+  display: flex;
+  gap: 0;
+  padding-top: 0;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Loading State */
+.dashboardLayout .loadingState {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.dashboardLayout .loadingSpinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(33, 123, 254, 0.2);
+  border-top-color: #217bfe;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.dashboardLayout .loadingState p {
+  color: #888;
+  font-size: 16px;
+}
+
+/* Sidebar Toggle Button */
+.dashboardLayout .sidebarToggle {
+  position: fixed;
+  top: 80px;
+  left: 20px;
+  z-index: 1001;
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, rgba(33, 123, 254, 0.3), rgba(33, 123, 254, 0.2));
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(33, 123, 254, 0.4);
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(33, 123, 254, 0.2);
+}
+
+.dashboardLayout .sidebarToggle:hover {
+  background: linear-gradient(135deg, rgba(33, 123, 254, 0.4), rgba(33, 123, 254, 0.3));
+  transform: scale(1.05);
+  box-shadow: 0 6px 24px rgba(33, 123, 254, 0.3);
+}
+
+.dashboardLayout .sidebarToggle span {
+  width: 20px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.dashboardLayout .sidebarToggle.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.dashboardLayout .sidebarToggle.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.dashboardLayout .sidebarToggle.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Sidebar Overlay */
+.dashboardLayout .sidebarOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  animation: fadeIn 0.3s ease;
+  display: none;
+}
+
+/* Sidebar Menu */
+.dashboardLayout .menu {
+  width: 320px;
+  min-width: 320px;
+  height: 100%;
+  background: rgba(20, 14, 45, 0.6);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 1000;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.2);
+}
+
+.dashboardLayout .menu::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(33, 123, 254, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(229, 85, 113, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dashboardLayout .menu.closed {
+  width: 0;
+  min-width: 0;
+  border-right: none;
+  box-shadow: none;
+}
+
+/* Main Content */
+.dashboardLayout .content {
+  flex: 1;
+  background: linear-gradient(180deg, rgba(18, 16, 27, 0.95) 0%, rgba(18, 16, 27, 1) 100%);
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1024px) {
+  .dashboardLayout .menu {
+    width: 280px;
+    min-width: 280px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .dashboardLayout .menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 280px;
+    transform: translateX(-100%);
+    z-index: 1000;
+  }
+
+  .dashboardLayout .menu.open {
+    transform: translateX(0);
+  }
+
+  .dashboardLayout .menu.closed {
+    transform: translateX(-100%);
+    width: 280px;
+  }
+
+  .dashboardLayout .sidebarOverlay {
+    display: block;
+  }
+
+  .dashboardLayout .sidebarToggle {
+    top: 70px;
+    left: 16px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .dashboardLayout .menu {
+    width: 260px;
+  }
+
+  .dashboardLayout .menu.closed {
+    width: 260px;
+  }
+}

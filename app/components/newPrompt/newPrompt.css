@@ -1,0 +1,241 @@
+.endChat {
+  padding-bottom: 140px;
+}
+
+.newForm {
+  width: 100%;
+  max-width: 800px;
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(44, 41, 55, 0.6);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  z-index: 100;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+  animation: slideUpForm 0.5s ease-out;
+}
+
+.newForm::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(135deg, #217bfe, #e55571, #217bfe);
+  background-size: 200% 200%;
+  border-radius: 24px;
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+  animation: gradientShift 3s ease infinite;
+}
+
+.newForm:focus-within::before {
+  opacity: 1;
+}
+
+.newForm:focus-within {
+  border-color: transparent;
+  box-shadow: 0 12px 48px rgba(33, 123, 254, 0.4);
+  transform: translateX(-50%) translateY(-4px);
+}
+
+.newForm input[type="text"] {
+  flex: 1;
+  padding: 18px 20px;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: #ececec;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.newForm input[type="text"]::placeholder {
+  color: #666;
+  font-weight: 300;
+}
+
+.newForm button,
+.newForm label {
+  border-radius: 16px;
+  background: linear-gradient(135deg, #217bfe, #1a62cc);
+  border: none;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.newForm button::before,
+.newForm label::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.newForm button:hover::before,
+.newForm label:hover::before {
+  width: 200px;
+  height: 200px;
+}
+
+.newForm button:hover,
+.newForm label:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(33, 123, 254, 0.4);
+}
+
+.newForm button:active,
+.newForm label:active {
+  transform: scale(0.95);
+}
+
+.newForm button img,
+.newForm label img {
+  width: 18px;
+  height: 18px;
+  position: relative;
+  z-index: 1;
+  filter: brightness(1.2);
+}
+
+.newForm label {
+  background: linear-gradient(135deg, rgba(33, 123, 254, 0.3), rgba(33, 123, 254, 0.2));
+  border: 1px solid rgba(33, 123, 254, 0.4);
+}
+
+.newForm label:hover {
+  background: linear-gradient(135deg, rgba(33, 123, 254, 0.4), rgba(33, 123, 254, 0.3));
+  border-color: rgba(33, 123, 254, 0.6);
+}
+
+/* Loading State in NewPrompt */
+.message.loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 24px;
+  background: rgba(44, 41, 55, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  max-width: 150px;
+  animation: slideInMessage 0.4s ease-out;
+}
+
+.message.loading::after {
+  content: '...';
+  font-size: 24px;
+  color: #217bfe;
+  animation: loadingDots 1.4s infinite;
+}
+
+/* Animations */
+@keyframes slideUpForm {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes loadingDots {
+  0%, 20% {
+    content: '.';
+  }
+  40% {
+    content: '..';
+  }
+  60%, 100% {
+    content: '...';
+  }
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1024px) {
+  .newForm {
+    max-width: 90%;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .newForm {
+    max-width: calc(100% - 32px);
+    bottom: 16px;
+    gap: 8px;
+  }
+
+  .newForm input[type="text"] {
+    padding: 16px 18px;
+    font-size: 14px;
+  }
+
+  .newForm button,
+  .newForm label {
+    padding: 12px;
+  }
+
+  .newForm button img,
+  .newForm label img {
+    width: 16px;
+    height: 16px;
+  }
+
+  .endChat {
+    padding-bottom: 120px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .newForm {
+    max-width: calc(100% - 24px);
+    padding: 6px;
+  }
+
+  .newForm input[type="text"] {
+    padding: 14px 16px;
+    font-size: 13px;
+  }
+
+  .newForm button,
+  .newForm label {
+    padding: 10px;
+  }
+
+  .endChat {
+    padding-bottom: 100px;
+  }
+}

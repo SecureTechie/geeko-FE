@@ -1,0 +1,264 @@
+.chatList {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  padding: 24px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.chatList hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  margin: 24px 0;
+  flex-shrink: 0;
+}
+
+.chatList .title {
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  margin-bottom: 16px;
+  flex-shrink: 0;
+  color: #888;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #888, #666);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.chatList .list {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1;
+  min-height: 0;
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.chatList .list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.chatList .list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chatList .list::-webkit-scrollbar-thumb {
+  background: rgba(33, 123, 254, 0.3);
+  border-radius: 2px;
+}
+
+.chatList .list::-webkit-scrollbar-thumb:hover {
+  background: rgba(33, 123, 254, 0.5);
+}
+
+.chatList a {
+  padding: 12px 16px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  font-weight: 400;
+  color: #b8b8b8;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  border: 1px solid transparent;
+}
+
+.chatList a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 0;
+  background: linear-gradient(180deg, #217bfe, #e55571);
+  border-radius: 0 2px 2px 0;
+  transition: height 0.3s ease;
+}
+
+.chatList a:hover {
+  background: rgba(33, 123, 254, 0.1);
+  color: #ffffff;
+  border-color: rgba(33, 123, 254, 0.3);
+  transform: translateX(4px);
+}
+
+.chatList a:hover::before {
+  height: 70%;
+}
+
+.chatList a:active {
+  transform: translateX(2px) scale(0.98);
+}
+
+/* Special styling for main navigation links */
+.chatList > a:nth-child(2),
+.chatList > a:nth-child(3),
+.chatList > a:nth-child(4) {
+  background: rgba(44, 41, 55, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-weight: 500;
+  color: #ececec;
+  margin-bottom: 4px;
+}
+
+.chatList > a:nth-child(2) {
+  background: linear-gradient(135deg, rgba(33, 123, 254, 0.2), rgba(33, 123, 254, 0.1));
+  border-color: rgba(33, 123, 254, 0.3);
+}
+
+.chatList > a:nth-child(2):hover {
+  background: linear-gradient(135deg, rgba(33, 123, 254, 0.3), rgba(33, 123, 254, 0.2));
+  box-shadow: 0 4px 16px rgba(33, 123, 254, 0.2);
+}
+
+.chatList > a:nth-child(3):hover,
+.chatList > a:nth-child(4):hover {
+  background: rgba(44, 41, 55, 0.6);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Upgrade Section */
+.chatList .upgrade {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  flex-shrink: 0;
+  padding: 16px;
+  background: linear-gradient(135deg, rgba(229, 85, 113, 0.15), rgba(229, 85, 113, 0.1));
+  border: 1px solid rgba(229, 85, 113, 0.3);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.chatList .upgrade::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(229, 85, 113, 0.2), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.chatList .upgrade:hover::before {
+  opacity: 1;
+  animation: rotateGlow 3s linear infinite;
+}
+
+.chatList .upgrade:hover {
+  background: linear-gradient(135deg, rgba(229, 85, 113, 0.2), rgba(229, 85, 113, 0.15));
+  border-color: rgba(229, 85, 113, 0.5);
+  box-shadow: 0 8px 24px rgba(229, 85, 113, 0.2);
+  transform: translateY(-2px);
+}
+
+.chatList .upgrade img {
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 0 8px rgba(229, 85, 113, 0.5));
+  position: relative;
+  z-index: 1;
+}
+
+.chatList .upgrade .texts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.chatList .upgrade .texts span:first-child {
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffffff, #e55571);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-size: 13px;
+}
+
+.chatList .upgrade .texts span:last-child {
+  color: #b8b8b8;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* Loading and Error States */
+.chatList .list .loading,
+.chatList .list .error {
+  padding: 12px 16px;
+  text-align: center;
+  color: #888;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.chatList .list .error {
+  color: #e55571;
+  background: rgba(229, 85, 113, 0.1);
+  border-radius: 12px;
+  border: 1px solid rgba(229, 85, 113, 0.3);
+}
+
+/* Animations */
+@keyframes rotateGlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+  .chatList {
+    padding: 20px 16px;
+  }
+
+  .chatList a {
+    font-size: 13px;
+    padding: 10px 14px;
+  }
+
+  .chatList .upgrade {
+    padding: 14px;
+  }
+
+  .chatList .upgrade img {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .chatList {
+    padding: 16px 12px;
+  }
+
+  .chatList .title {
+    font-size: 10px;
+  }
+
+  .chatList a {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+}

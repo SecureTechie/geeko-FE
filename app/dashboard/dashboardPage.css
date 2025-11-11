@@ -1,0 +1,608 @@
+.dashboardPage {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 40px 20px 20px;
+  gap: 40px;
+}
+
+/* Animated Background Elements */
+.dashboardPage .orbital {
+  position: fixed;
+  bottom: -20%;
+  right: -10%;
+  opacity: 0.03;
+  animation: rotateOrbital 100s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+  width: 800px;
+  height: 800px;
+}
+
+.dashboardPage .meshGradient {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.3s ease;
+}
+
+/* Hero Section */
+.dashboardPage .heroSection {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.dashboardPage .heroContent {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center;
+}
+
+.dashboardPage .logoAnimated {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.dashboardPage .logoAnimated img {
+  width: 80px;
+  height: 80px;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(33, 123, 254, 0.5));
+}
+
+.dashboardPage .logoAnimated h1 {
+  font-size: 72px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #217bfe, #e55571, #217bfe);
+  background-size: 200% 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: gradientShift 4s ease infinite;
+  letter-spacing: -2px;
+}
+
+.dashboardPage .welcomeText {
+  max-width: 700px;
+  animation: fadeInUp 0.8s ease-out 0.2s backwards;
+}
+
+.dashboardPage .welcomeText h2 {
+  font-size: 28px;
+  font-weight: 400;
+  color: #b8b8b8;
+  line-height: 1.4;
+}
+
+/* Bento Grid Layout */
+.dashboardPage .bentoGrid {
+  width: 100%;
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 200px);
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+  animation: fadeInUp 0.8s ease-out 0.4s backwards;
+}
+
+.dashboardPage .bentoCard {
+  position: relative;
+  border-radius: 24px;
+  background: rgba(44, 41, 55, 0.4);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dashboardPage .bentoCard.large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.dashboardPage .bentoCard.medium {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
+.dashboardPage .bentoCard.wide {
+  grid-column: span 4;
+  grid-row: span 1;
+}
+
+.dashboardPage .bentoCard:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(33, 123, 254, 0.5);
+  box-shadow: 0 20px 60px rgba(33, 123, 254, 0.3);
+}
+
+.dashboardPage .bentoCard .cardGlow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(33, 123, 254, 0.2), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.dashboardPage .bentoCard:hover .cardGlow {
+  opacity: 1;
+  animation: rotateGlow 3s linear infinite;
+}
+
+.dashboardPage .bentoCard .cardContent {
+  position: relative;
+  z-index: 1;
+  padding: 30px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.dashboardPage .bentoCard .iconWrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(33, 123, 254, 0.2), rgba(229, 85, 113, 0.2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.dashboardPage .bentoCard:hover .iconWrapper {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.dashboardPage .bentoCard .iconWrapper img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  filter: brightness(1.2);
+}
+
+.dashboardPage .bentoCard h3 {
+  font-size: 24px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffffff, #b8b8b8);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  margin: 0;
+}
+
+.dashboardPage .bentoCard p {
+  font-size: 14px;
+  color: #888;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Stats Card Special Styling */
+.dashboardPage .statsCard .cardContent {
+  justify-content: center;
+}
+
+.dashboardPage .statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  width: 100%;
+}
+
+.dashboardPage .statItem {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dashboardPage .statValue {
+  font-size: 48px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #217bfe, #e55571);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  line-height: 1;
+}
+
+.dashboardPage .statLabel {
+  font-size: 14px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+/* Enhanced Form Container */
+.dashboardPage .formContainer {
+  width: 100%;
+  max-width: 800px;
+  position: relative;
+  z-index: 1;
+  animation: fadeInUp 0.8s ease-out 0.6s backwards;
+}
+
+.dashboardPage .formContainer form {
+  width: 100%;
+}
+
+.dashboardPage .formContainer .inputWrapper {
+  position: relative;
+  background: rgba(44, 41, 55, 0.6);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.dashboardPage .formContainer .inputWrapper::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(135deg, #217bfe, #e55571, #217bfe);
+  background-size: 200% 200%;
+  border-radius: 24px;
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+  animation: gradientShift 3s ease infinite;
+}
+
+.dashboardPage .formContainer .inputWrapper:focus-within::before {
+  opacity: 1;
+}
+
+.dashboardPage .formContainer .inputWrapper:focus-within {
+  border-color: transparent;
+  box-shadow: 0 10px 40px rgba(33, 123, 254, 0.3);
+}
+
+.dashboardPage .formContainer input {
+  flex: 1;
+  padding: 20px 24px;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  color: #ececec;
+  font-size: 16px;
+}
+
+.dashboardPage .formContainer input::placeholder {
+  color: #666;
+}
+
+.dashboardPage .formContainer button {
+  background: linear-gradient(135deg, #217bfe, #1a62cc);
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.dashboardPage .formContainer button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.dashboardPage .formContainer button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.dashboardPage .formContainer button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(33, 123, 254, 0.4);
+}
+
+.dashboardPage .formContainer button:active {
+  transform: scale(0.95);
+}
+
+.dashboardPage .formContainer button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dashboardPage .formContainer button img {
+  width: 20px;
+  height: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Floating Particles */
+.dashboardPage .particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dashboardPage .particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: linear-gradient(135deg, #217bfe, #e55571);
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: floatParticle 20s infinite ease-in-out;
+}
+
+.dashboardPage .particle:nth-child(1) {
+  top: 20%;
+  left: 10%;
+  animation-delay: 0s;
+  animation-duration: 15s;
+}
+
+.dashboardPage .particle:nth-child(2) {
+  top: 60%;
+  left: 80%;
+  animation-delay: 2s;
+  animation-duration: 18s;
+}
+
+.dashboardPage .particle:nth-child(3) {
+  top: 40%;
+  left: 30%;
+  animation-delay: 4s;
+  animation-duration: 22s;
+}
+
+.dashboardPage .particle:nth-child(4) {
+  top: 80%;
+  left: 60%;
+  animation-delay: 6s;
+  animation-duration: 20s;
+}
+
+.dashboardPage .particle:nth-child(5) {
+  top: 30%;
+  left: 90%;
+  animation-delay: 8s;
+  animation-duration: 16s;
+}
+
+/* Animations */
+@keyframes rotateOrbital {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rotateGlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floatParticle {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translate(100px, -100px);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(-50px, -200px);
+    opacity: 0.4;
+  }
+  75% {
+    transform: translate(-150px, -100px);
+    opacity: 0.7;
+  }
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1024px) {
+  .dashboardPage .bentoGrid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .dashboardPage .bentoCard.large {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+
+  .dashboardPage .bentoCard.medium {
+    grid-column: span 1;
+  }
+
+  .dashboardPage .bentoCard.wide {
+    grid-column: span 2;
+  }
+
+  .dashboardPage .logoAnimated h1 {
+    font-size: 56px;
+  }
+
+  .dashboardPage .welcomeText h2 {
+    font-size: 22px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .dashboardPage {
+    padding: 20px 16px;
+    gap: 30px;
+  }
+
+  .dashboardPage .heroSection {
+    padding: 40px 16px;
+  }
+
+  .dashboardPage .logoAnimated {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .dashboardPage .logoAnimated img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .dashboardPage .logoAnimated h1 {
+    font-size: 42px;
+  }
+
+  .dashboardPage .welcomeText h2 {
+    font-size: 18px;
+  }
+
+  .dashboardPage .bentoGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .dashboardPage .bentoCard.large,
+  .dashboardPage .bentoCard.medium,
+  .dashboardPage .bentoCard.wide {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .dashboardPage .bentoCard .cardContent {
+    padding: 24px;
+  }
+
+  .dashboardPage .statsGrid {
+    gap: 24px;
+  }
+
+  .dashboardPage .statValue {
+    font-size: 36px;
+  }
+
+  .dashboardPage .formContainer {
+    max-width: 100%;
+  }
+
+  .dashboardPage .orbital {
+    width: 600px;
+    height: 600px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .dashboardPage .logoAnimated h1 {
+    font-size: 32px;
+  }
+
+  .dashboardPage .welcomeText h2 {
+    font-size: 16px;
+  }
+
+  .dashboardPage .bentoCard h3 {
+    font-size: 20px;
+  }
+
+  .dashboardPage .bentoCard .iconWrapper {
+    width: 50px;
+    height: 50px;
+  }
+
+  .dashboardPage .bentoCard .iconWrapper img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .dashboardPage .statsGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .dashboardPage .formContainer input {
+    padding: 16px 20px;
+    font-size: 14px;
+  }
+}
