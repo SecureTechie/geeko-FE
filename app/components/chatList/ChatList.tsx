@@ -2,16 +2,22 @@
 
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
+import { useAuth } from "@clerk/nextjs";
 import { UserChatsResponse } from "../../types";
 import "./chatList.css";
 
 const ChatList = () => {
+  const { getToken } = useAuth();
   const { isPending, error, data } = useQuery<UserChatsResponse>({
     queryKey: ["userChats"],
-    queryFn: () => {
+    queryFn: async () => {
+      const token = await getToken();
       const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
       return fetch(`${apiUrl}/api/userchats`, {
         credentials: "include",
+        headers: {
+          "Authorization": `Bearer ${token}`,
+        },
       }).then((res) => {
         if (!res.ok) {
           throw new Error(`HTTP error! status: ${res.status}`);

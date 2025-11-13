@@ -2,6 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query'
 import { useParams } from 'next/navigation'
+import { useAuth } from '@clerk/nextjs'
 import Markdown from 'react-markdown'
 import { IKImage } from 'imagekitio-react'
 import NewPrompt from '../../../components/newPrompt/NewPrompt'
@@ -11,13 +12,18 @@ import './chatPage.css'
 export default function ChatPage() {
   const params = useParams()
   const chatId = params.id as string
+  const { getToken } = useAuth()
 
   const { isPending, error, data } = useQuery<ChatData>({
     queryKey: ['chat', chatId],
-    queryFn: () => {
+    queryFn: async () => {
+      const token = await getToken();
       const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
       return fetch(`${apiUrl}/api/chats/${chatId}`, {
         credentials: 'include',
+        headers: {
+          "Authorization": `Bearer ${token}`,
+        },
       }).then((res) => {
         if (!res.ok) {
           throw new Error(`HTTP error! status: ${res.status}`);

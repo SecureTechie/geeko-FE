@@ -4,11 +4,13 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { TypeAnimation } from "react-type-animation";
+import { useAuth } from "@clerk/nextjs";
 import "./dashboardPage.css";
 
 export default function DashboardPage() {
   const queryClient = useQueryClient();
   const router = useRouter();
+  const { getToken } = useAuth();
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -20,13 +22,15 @@ export default function DashboardPage() {
   }, []);
 
   const mutation = useMutation({
-    mutationFn: (text: string) => {
+    mutationFn: async (text: string) => {
+      const token = await getToken();
       const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
       return fetch(`${apiUrl}/api/chats`, {
         method: "POST",
         credentials: "include",
         headers: {
           "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`,
         },
         body: JSON.stringify({ text }),
       }).then((res) => {

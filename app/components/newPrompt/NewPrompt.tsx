@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { IKImage } from 'imagekitio-react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useAuth } from '@clerk/nextjs'
 import Markdown from 'react-markdown'
 import Upload from '../upload/Upload'
 import { ChatData, ImageState } from '../../types'
@@ -13,6 +14,7 @@ interface NewPromptProps {
 }
 
 const NewPrompt = ({ data }: NewPromptProps) => {
+  const { getToken } = useAuth();
   const [question, setQuestion] = useState<string>("");
   const [answer, setAnswer] = useState<string>("");
   const [img, setImg] = useState<ImageState>({
@@ -34,13 +36,15 @@ const NewPrompt = ({ data }: NewPromptProps) => {
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
-    mutationFn: () => {
+    mutationFn: async () => {
+      const token = await getToken();
       const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
       return fetch(`${apiUrl}/api/chats/${data._id}`, {
         method: "PUT",
         credentials: "include",
         headers: {
           "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`,
         },
         body: JSON.stringify({
           question: question.length ? question : undefined,
