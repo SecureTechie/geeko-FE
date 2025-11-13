@@ -30,10 +30,11 @@ export default function Homepage() {
           <img src="/orbital.png" alt="" className="orbital" />
           <div className="left">
             <h1>GEEKO AI</h1>
-            <h2>Supercharge your creativity and productivity</h2>
+            <h2>Your AI-Powered Technical Support Assistant</h2>
             <h3>
-              Lorem ipsum dolor sit, amet consectetur adipisicing elit. Placeat sint
-              dolorem doloribus, architecto dolor.
+              Get instant technical support powered by AI. Solve hardware issues, 
+              software problems, network connectivity, and mobile device troubles with 
+              expert guidance available 24/7.
             </h3>
             <Link href="/dashboard">Get Started</Link>
           </div>
@@ -56,22 +57,22 @@ export default function Homepage() {
                 />
                 <TypeAnimation
                   sequence={[
-                    'Human:We produce food for Mice',
+                    'Human: My laptop won\'t turn on',
                     2000,
                     () => {
                       setTypingStatus('bot')
                     },
-                    'Bot:We produce food for Hamsters',
+                    'GEEKO: Check your power cable and try a different outlet. Let it charge for 30 minutes before trying again.',
                     2000,
                     () => {
                       setTypingStatus('human2')
                     },
-                    'Human2:We produce food for Guinea Pigs',
+                    'Human: My phone is running very slow',
                     2000,
                     () => {
                       setTypingStatus('bot')
                     },
-                    'Bot:We produce food for Chinchillas',
+                    'GEEKO: Try restarting your phone and clearing some storage space. Close background apps to free up memory.',
                     2000,
                     () => {
                       setTypingStatus('human1')
